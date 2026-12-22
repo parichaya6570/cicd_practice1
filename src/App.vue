@@ -1,41 +1,30 @@
+<script setup>
+import PlaceCard from './components/PlaceCard.vue'
+</script>
 
 <template>
-  <main>
-    <div class="container">
-      <h1>🌿 ที่เที่ยวในจังหวัดน่าน</h1>
+  <main class="container">
+    <header>
+      <h1>เที่ยวเมืองน่าน</h1>
+      <p>แนะนำสถานที่ท่องเที่ยวในจังหวัดน่าน</p>
+      <p class="author">จัดทำโดย นางสาวปริชญา เรื้อตื้อ</p>
+    </header>
 
-      <p class="author">
-        จัดทำโดย นางสาวปริชญา เรื้อตื้อ
-      </p>
+    <section class="content">
+      <h2>สถานที่ท่องเที่ยวแนะนำ</h2>
 
-      <p class="subtitle">
-        สัมผัสธรรมชาติและวัฒนธรรมเมืองน่าน
-      </p>
+      <ul>
+        <li>🏯 วัดภูมินทร์</li>
+        <li>🌄 ดอยเสมอดาว</li>
+        <li>🏔️ บ่อเกลือ</li>
+      </ul>
 
-      <div class="places">
-        <div class="card">
-          <h2>🏯 วัดภูมินทร์</h2>
-          <p>ชมภาพจิตรกรรมฝาผนังปู่ม่านย่าม่าน
-          และสถาปัตยกรรมอันงดงาม</p>
-        </div>
+      <PlaceCard />
+    </section>
 
-        <div class="card">
-          <h2>🌄 ดอยเสมอดาว</h2>
-          <p>ชมทะเลหมอก พระอาทิตย์ขึ้น
-          และท้องฟ้าที่เต็มไปด้วยดวงดาว</p>
-        </div>
-
-        <div class="card">
-          <h2>🧂 บ่อเกลือ</h2>
-          <p>สัมผัสวิถีชีวิตชุมชน
-          และการทำเกลือภูเขาแบบดั้งเดิม</p>
-        </div>
-      </div>
-
-      <footer>
-        <p>Nan Province | เมืองน่าน เมืองแห่งธรรมชาติ</p>
-      </footer>
-    </div>
+    <footer>
+      <p>เสน่ห์เมืองน่าน เมืองแห่งธรรมชาติและวัฒนธรรม</p>
+    </footer>
   </main>
 </template>
 
@@ -46,76 +35,77 @@
 
 body {
   margin: 0;
-  font-family: "Tahoma", sans-serif;
-  background: #edf1e6;
-}
-
-main {
-  min-height: 100vh;
-  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+  background: #edf3ef;
+  color: #344b40;
 }
 
 .container {
   max-width: 900px;
-  margin: auto;
-  background: #fffdf5;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin: 40px auto;
+  padding: 20px;
 }
 
-h1 {
+header {
   text-align: center;
-  color: #526b53;
-  font-size: 32px;   
+  background: linear-gradient(135deg, #789889, #b9d2c4);
+  color: white;
+  padding: 50px 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px #00000015;
+}
+
+header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 18px;
 }
 
 .author {
-  text-align: center;
-  color: #777;
+  font-size: 14px;
+  opacity: 0.9;
 }
 
-.subtitle {
-  text-align: center;
-  color: #a18b69;
-  margin: 25px 0;
+.content {
+  background: white;
+  margin-top: 25px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px #00000010;
 }
 
-.places {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 30px;
+.content h2 {
+  color: #557765;
+  border-bottom: 2px solid #d5e5da;
+  padding-bottom: 10px;
 }
 
-.card {
-  flex: 1 1 220px;
-  background: #e5eddf;
-  padding: 25px;
-  border-radius: 15px;
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #f0f6f1;
+  margin: 12px 0;
+  padding: 18px;
+  border-radius: 12px;
+  font-size: 18px;
   transition: 0.3s;
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 18px rgba(82, 107, 83, 0.2);
-}
-
-.card h2 {
-  color: #526b53;
-  font-size: 21px;
-}
-
-.card p {
-  color: #555;
-  line-height: 1.8;
+li:hover {
+  background: #d8e9dc;
+  transform: translateX(5px);
 }
 
 footer {
   text-align: center;
-  margin-top: 35px;
-  color: #88927e;
+  margin-top: 25px;
+  color: #789889;
   font-size: 14px;
 }
 </style>
