@@ -67,7 +67,7 @@ main {
 h1 {
   text-align: center;
   color: #526b53;
-  font-size: 32px;
+  font-size: 32px;   
 }
 
 .author {
