@@ -1,8 +1,10 @@
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -19,14 +21,15 @@ jobs:
         if: github.event_name == 'push'
         with:
           path: dist
-deploy:
-  needs: ci
-  if: github.event_name == 'push'
-  runs-on: ubuntu-latest
-  permissions:
-    pages: write
-    id-token: write
-  environment:
-    name: github-pages
-  steps:
-    - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
