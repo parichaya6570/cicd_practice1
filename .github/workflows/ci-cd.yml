@@ -42,6 +42,7 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
   docker:
     needs: ci
     if: github.event_name == 'push'
@@ -50,8 +51,13 @@ jobs:
       IMAGE: ${{ secrets.DOCKER_USER }}/cicd_practice1
     steps:
       - uses: actions/checkout@v6
+      - name: Check secrets
+        run: |
+          if [ -z "${{ secrets.DOCKER_USER }}" ] || [ -z "${{ secrets.DOCKER_TOKEN }}" ]; then
+            echo "Error: DOCKER_USER or DOCKER_TOKEN secret is missing!"
+            exit 1
+          fi
       - run: |
-          echo "${{ secrets.DOCKER_TOKEN }}" |
-          docker login -u "${{ secrets.DOCKER_USER }}" --password-stdin
-      - run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
-      - run: docker push --all-tags $IMAGE
+          echo "${{ secrets.DOCKER_TOKEN }}" | docker login -u "${{ secrets.DOCKER_USER }}" --password-stdin
+      - run: docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+      - run: docker push --all-tags "$IMAGE"
