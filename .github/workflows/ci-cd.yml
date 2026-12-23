@@ -55,5 +55,5 @@ jobs:
           docker login -u "${{ secrets.DOCKER_USER }}" --password-stdin
       - run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
       - run: docker push --all-tags $IMAGE
-
       
+
